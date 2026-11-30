@@ -76,6 +76,26 @@ def show_random_case(case_number, poisoned_barrel, schedule, decoder):
     print("  Correct identification:", decoded_barrel == poisoned_barrel)
 
 
+def show_minimum_testers():
+    # 2^9 = 512 < 1000, so 9 testers cannot work. 10 is the minimum.
+    print("\n3b) MINIMUM NUMBER OF TESTERS")
+    for testers in (9, 10):
+        possible, _, _ = designWineTests(testers)
+        print(f"{testers} testers: {possible} (2^{testers} = {2 ** testers})")
+
+
+def verify_all_barrels(schedule, decoder):
+    # Try every barrel from 1 to 1000 as the poisoned one and check the decoder.
+    correct = 0
+    for barrel in range(1, BARREL_COUNT + 1):
+        results = simulateTasting(barrel, schedule)
+        if decodePoisonedBarrel(results, decoder) == barrel:
+            correct += 1
+
+    print("\n5) FULL VERIFICATION")
+    print(f"{correct}/{BARREL_COUNT} barrels identified correctly")
+
+
 def main():
     possible, schedule, decoder = show_capacity_and_time()
 
@@ -84,6 +104,7 @@ def main():
         return
 
     show_schedule_summary(schedule)
+    show_minimum_testers()
 
     print("\n4) RANDOM TEST CASES")
     print(f"Selecting {RANDOM_CASES} different barrels at random from 1 to {BARREL_COUNT}.")
@@ -97,6 +118,8 @@ def main():
 
     for case_number, poisoned_barrel in enumerate(random_barrels, start=1):
         show_random_case(case_number, poisoned_barrel, schedule, decoder)
+
+    verify_all_barrels(schedule, decoder)
 
 
 if __name__ == "__main__":
