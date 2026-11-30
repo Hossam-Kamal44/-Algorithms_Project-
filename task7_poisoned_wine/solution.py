@@ -106,3 +106,9 @@ def decodePoisonedBarrel(results, decoder):
     return decoder[outcome]
 
 
+def simulateTasting(poisoned_barrel, schedule):
+    # Logical simulation of day 30: a tester is dead if he tasted the poisoned barrel
+    results = []
+    for tester in sorted(schedule):
+        results.append(poisoned_barrel in schedule[tester])
+    return results
