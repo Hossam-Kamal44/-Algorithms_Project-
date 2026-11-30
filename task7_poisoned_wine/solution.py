@@ -37,3 +37,22 @@ def designWineTests(testers: int):
 
     # Step 5: Return all results
     return True, schedule, decoder
+
+
+
+def decodePoisonedBarrel(results, decoder):
+
+    # Step 1: Convert tester results into binary values
+    outcome = tuple(
+        1 if is_dead else 0
+        for is_dead in results
+    )
+
+    # Step 2: Check if this outcome exists
+    if outcome not in decoder:
+        return None
+
+    # Step 3: Return the poisoned barrel ID
+    return decoder[outcome]
+
+
