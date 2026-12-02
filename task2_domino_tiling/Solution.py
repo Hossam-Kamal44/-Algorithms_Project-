@@ -75,7 +75,7 @@ def format_board(
 if __name__ == "__main__":
     test_cases = [
         (2, (0, 0), (0, 1)),  # True, 1 domino (minimum board)
-        (4, (0, 0), (3, 2)),  # True, 7 dominoes
+        (4, (0, 0), (3, 2)),  # True, 7 dominoes (even board, opposite-color missing squares)
         (5, (1, 2), (3, 3)),  # False, 0 dominoes (odd n -> 23 squares left)
         (8, (0, 0), (7, 6)),  # True, 31 dominoes (maximum board)
         (4, (0, 0), (0, 2)),  # False, 0 dominoes (same-color missing squares)
