@@ -1,0 +1,8 @@
+# Task 3: Security Switches - test inputs
+# One value of n (number of switches) per line. Lines starting with # are ignored.
+0
+1
+3
+4
+5
+10
