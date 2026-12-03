@@ -75,3 +75,37 @@ def turnOffSwitches(n):
     toggles = []
     _turnOffLast(n, n, toggles)
     return len(toggles), toggles
+
+
+def isLegalToggle(state, switch):
+    """
+    Check the rules for one move.
+
+    state  : list of 0/1 values, state[0] is switch 1 (1 = ON, 0 = OFF)
+    switch : switch number to toggle (1..n)
+    """
+    n = len(state)
+    i = switch - 1                     # list index of this switch
+
+    if i < 0 or i >= n:                # no such switch
+        return False
+    if i == n - 1:                     # rightmost switch is always free
+        return True
+
+    rightNeighborOn = state[i + 1] == 1
+    restOff = not any(state[i + 2:])
+    return rightNeighborOn and restOff
+
+
+def simulateToggles(n, toggles):
+    """
+    Replay a toggle sequence starting from all switches ON.
+
+    Returns the final state. Raises ValueError at the first illegal move.
+    """
+    state = [1] * n
+    for move, switch in enumerate(toggles, start=1):
+        if not isLegalToggle(state, switch):
+            raise ValueError(f"Move {move}: switch {switch} cannot be toggled in state {state}")
+        state[switch - 1] ^= 1         # flip 1 -> 0 or 0 -> 1
+    return state
